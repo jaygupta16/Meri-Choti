@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(160deg,#fff0f7,#f3d9ee,#fde8f3);color:#8a3b6b;font:500 20px/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#d63384;line-height:1.2}
+h1{font-size:54px}h2{font-size:40px}
+p{max-width:340px}
+button{border:0;border-radius:30px;padding:12px 28px;background:linear-gradient(90deg,#ff7eb9,#d63384);color:#fff;font:700 18px 'Cormorant Garamond',serif}
+#cover{position:fixed;inset:0;z-index:5;background:linear-gradient(#ffc2e0,#ff85c0);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;font-size:28px;transition:.8s}
+#cover.open{opacity:0;transform:scale(1.4);pointer-events:none}
+.time{display:flex;gap:10px}
+.time div{background:#fff;border-radius:14px;padding:10px;width:72px;box-shadow:0 4px 14px #d6338433}
+.time b{display:block;font-size:30px}
+#card{position:relative;width:280px;height:200px;border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center}
+canvas#scratch{position:absolute;inset:0;touch-action:none}
+canvas#sky{position:fixed;inset:0;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div style="font-size:80px">🎁</div>
+  <div>Sirf meri <span class="nm"></span> ke liye</div>
+  <button id="openBtn">Kholo</button>
+</div>
+
+<section>
+  <h1>Happy New Year<br><span class="nm"></span></h1>
+  <p>Meri pyari choti behen, naya saal apke liye dher saari khushiyan, achhi sehat aur kamyabi laaye. 💖</p>
+  <p>Neeche scroll karo ⬇️</p>
+</section>
+
+<section>
+  <h2 id="ctitle">2027 shuru hone mein</h2>
+  <div class="time">
+    <div><b id="d">0</b>Din</div><div><b id="h">0</b>Ghante</div><div><b id="m">0</b>Min</div><div><b id="s">0</b>Sec</div>
+  </div>
+</section>
+
+<section>
+  <h2>Meri  pyari choti behen ke liye</h2>
+  <p><span class="nm"></span>,Happy New Year, Chhoti ❤️ Aap mere liye bahut special ho. Hamesha aise hi khush rehna, apne sapne poore karna aur  muskurati rehna. genuinely mujhe apka mushkrana bhut pasnd hai Yaad rakhna, aapka bada bhai hamesha aapke saath hai, chahe situation kaisi bhi ho. Aane wala saal aapke liye dher saari khushiyan lekar aaye. Lots of love,  meri pyari Chhoti 🫂❤️ .</p>
+</section>
+
+<section>
+  <h2>Scratch karke dekho</h2>
+  <div id="card">
+    <h2>Ek Wada 🤝</h2>
+    <p>Is saal ek treat pakki!</p>
+    <canvas id="scratch" width="280" height="200"></canvas>
+  </div>
+</section>
+
+<section>
+  <h1>Love you,<br>choti!</h1>
+  <button id="fireBtn">🎆 Fireworks</button>
+  <h2>Apka bada bhai ,<br><span id="from"></span></h2>
+</section>
+
+<canvas id="sky"></canvas>
+
+<script>
+// ===== YAHAN NAAM BADLO =====
+const SISTER = "Choti";
+const YOU = "apka apna";
+// ============================
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.nm').forEach(e => e.textContent = SISTER);
+$('from').textContent = YOU;
+
+const target = new Date(2027, 0, 1);
+function tick(){
+  let t = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = Math.floor(t / 3600) % 24;
+  $('m').textContent = Math.floor(t / 60) % 60;
+  $('s').textContent = t % 60;
+  if (!t) $('ctitle').textContent = "2027 aa gaya! 🎉";
+}
+tick(); setInterval(tick, 1000);
+
+const sc = $('scratch'), c = sc.getContext('2d');
+c.fillStyle = '#f062a8'; c.fillRect(0, 0, 280, 200);
+c.fillStyle = '#fff'; c.font = '24px serif'; c.textAlign = 'center';
+c.fillText('Yahan ungli ghumao ✨', 140, 108);
+c.globalCompositeOperation = 'destination-out';
+function scratch(e){
+  if (e.type === 'pointermove' && e.pointerType === 'mouse' && !e.buttons) return;
+  const r = sc.getBoundingClientRect();
+  c.beginPath(); c.arc(e.clientX - r.left, e.clientY - r.top, 22, 0, 7); c.fill();
+}
+sc.onpointerdown = sc.onpointermove = scratch;
+
+const sky = $('sky'), x = sky.getContext('2d');
+let parts = [];
+function size(){ sky.width = innerWidth; sky.height = innerHeight; }
+size(); onresize = size;
+function boom(){
+  const px = Math.random() * sky.width, py = Math.random() * sky.height * .6;
+  const col = `hsl(${Math.random() * 360},90%,60%)`;
+  for (let i = 0; i < 60; i++){
+    const a = Math.random() * 6.28, v = Math.random() * 5 + 1;
+    parts.push({x:px, y:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:60, col});
+  }
+}
+function show(){ for (let i = 0; i < 8; i++) setTimeout(boom, i * 300); }
+(function draw(){
+  x.clearRect(0, 0, sky.width, sky.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts){
+    p.x += p.vx; p.y += p.vy; p.vy += .06;
+    x.globalAlpha = p.life / 60; x.fillStyle = p.col;
+    x.fillRect(p.x, p.y, 4, 4);
+  }
+  requestAnimationFrame(draw);
+})();
+
+$('openBtn').onclick = () => { $('cover').className = 'open'; show(); };
+$('fireBtn').onclick = show;
+</script>
+</body>
+</html>
