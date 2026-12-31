@@ -5,7 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy New Year 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="choti1.css">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(160deg,#fff0f7,#f3d9ee,#fde8f3);color:#8a3b6b;font:500 20px/1.6 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#d63384;line-height:1.2}
+h1{font-size:54px}h2{font-size:40px}
+p{max-width:340px}
+button{border:0;border-radius:30px;padding:12px 28px;background:linear-gradient(90deg,#ff7eb9,#d63384);color:#fff;font:700 18px 'Cormorant Garamond',serif}
+#cover{position:fixed;inset:0;z-index:5;background:linear-gradient(#ffc2e0,#ff85c0);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;font-size:28px;transition:.8s}
+#cover.open{opacity:0;transform:scale(1.4);pointer-events:none}
+.time{display:flex;gap:10px}
+.time div{background:#fff;border-radius:14px;padding:10px;width:72px;box-shadow:0 4px 14px #d6338433}
+.time b{display:block;font-size:30px}
+#card{position:relative;width:280px;height:260px;background:#ffd6ea;clip-path:path("M140 250C60 190 0 140 0 80C0 35 35 5 75 5C105 5 128 22 140 45C152 22 175 5 205 5C245 5 280 35 280 80C280 140 220 190 140 250Z");display:flex;flex-direction:column;justify-content:center;align-items:center}
+canvas#scratch{position:absolute;inset:0;touch-action:none}
+.env{width:240px;height:320px;border:2px solid #fff8;background:conic-gradient(from 45deg at 50% 40%,#ff9ecb,#f776b4,#ffb3d6,#f98cc2,#ff9ecb);display:flex;align-items:center;justify-content:center;font-size:70px;box-shadow:0 20px 40px #a0306055}
+.heart{position:fixed;bottom:-30px;color:#e88bbd;opacity:.6;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg)}}
+canvas#sky{position:fixed;inset:0;pointer-events:none;z-index:4}
+</style>
 </head>
 <body>
 <div id="cover">
@@ -16,39 +36,4 @@
 
 <section>
   <h1>Happy New Year<br><span class="nm"></span></h1>
-  <p>Meri pyari choti behen, naya saal apke liye dher saari khushiyan, achhi sehat aur kamyabi laaye. 💖</p>
-  <p>Neeche scroll karo ⬇️</p>
-</section>
-
-<section>
-  <h2 id="ctitle">2027 shuru hone mein</h2>
-  <div class="time">
-    <div><b id="d">0</b>Din</div><div><b id="h">0</b>Ghante</div><div><b id="m">0</b>Min</div><div><b id="s">0</b>Sec</div>
-  </div>
-</section>
-
-<section>
-  <h2>Meri behen ke liye</h2>
-  <p><span class="nm"></span>, Happy New Year, Chhoti ❤️ Aap mere liye bahut special ho. Hamesha aise hi khush rehna, apne sapne poore karna aur  muskurati rehna. genuinely mujhe apka mushkrana bhut pasnd hai Yaad rakhna, aapka bada bhai hamesha aapke saath hai, chahe situation kaisi bhi ho. Aane wala saal aapke liye dher saari khushiyan lekar aaye. Lots of love,  meri pyari Chhoti 🫂❤️ love you.</p>
-</section>
-
-<section>
-  <h2>Scratch karke dekho</h2>
-  <div id="card">
-    <h2>Ek Wada 🤝</h2>
-    <p>2027 mein treat pakki!</p>
-    <canvas id="scratch" width="280" height="260"></canvas>
-  </div>
-</section>
-
-<section>
-  <h1>Love you,<br>choti!</h1>
-  <button id="fireBtn">🎆 Fireworks</button>
-  <h2>apka bada bhai,<br><span id="from"></span></h2>
-</section>
-
-<canvas id="sky"></canvas>
-
-<script src="choti1.js"></script>
-</body>
-</html>
+  <p>Meri pyari choti behen, naya saal tumhare liye dher saari khushiyan, achhi sehat aur kamyabi
